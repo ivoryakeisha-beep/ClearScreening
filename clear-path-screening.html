@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clear Path Screening Services | Mobile Urine Drug Screening</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --blue: #1a4a8a;
+    --accent: #2e9cff;
+    --accent-bright: #5bb8ff;
+    --gold: #d4a843;
+    --gold-light: #f0c86a;
+    --white: #f4f7fc;
+    --muted: #8a9bb5;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(10,22,40,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--accent), var(--blue));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0;
+    color: white;
+    font-weight: 400;
+  }
+
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .nav-logo-sub {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    display: block;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: var(--navy) !important;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent-bright) !important;
+    transform: translateY(-1px);
+    color: var(--navy) !important;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 140px 60px 100px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(26,74,138,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(46,156,255,0.12) 0%, transparent 60%),
+      linear-gradient(160deg, var(--navy) 0%, #071020 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(46,156,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,156,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 80% 50%, black 30%, transparent 80%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(46,156,255,0.12);
+    border: 1px solid rgba(46,156,255,0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent-bright);
+    font-weight: 500;
+    margin-bottom: 28px;
+    animation: fadeSlideUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeSlideUp 0.6s ease 0.1s both;
+    margin-bottom: 24px;
+  }
+
+  h1 span {
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-desc {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 40px;
+    animation: fadeSlideUp 0.6s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 0.6s ease 0.3s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--navy);
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(46,156,255,0.3);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: var(--card-bg);
+  }
+
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.07);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    display: flex;
+    gap: 48px;
+    z-index: 2;
+    animation: fadeSlideUp 0.6s ease 0.4s both;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- SECTIONS ---- */
+  section {
+    padding: 100px 60px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-intro {
+    font-size: 17px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+  }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 60px;
+  }
+
+  /* ---- SERVICES ---- */
+  #services {
+    background: var(--navy);
+    position: relative;
+  }
+
+  #services::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 60% 40% at 30% 50%, rgba(46,156,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--navy-mid);
+    padding: 48px 40px;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover {
+    background: rgba(26,74,138,0.4);
+  }
+
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(46,156,255,0.15), rgba(46,156,255,0.05));
+    border: 1px solid rgba(46,156,255,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  .service-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    border-top: 1px solid rgba(46,156,255,0.2);
+    padding-top: 16px;
+    width: 100%;
+  }
+
+  /* ---- WHY US ---- */
+  #why {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .why-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+    cursor: default;
+    transition: all 0.2s;
+  }
+
+  .why-item:first-child { padding-top: 0; }
+  .why-item:last-child { border-bottom: none; }
+
+  .why-item:hover .why-num { color: var(--accent); }
+
+  .why-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+    transition: color 0.2s;
+    min-width: 44px;
+    letter-spacing: 1px;
+  }
+
+  .why-text h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .why-text p {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  .why-visual {
+    position: relative;
+  }
+
+  .compliance-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .compliance-box::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 40px; right: 40px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .compliance-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    color: var(--gold);
+  }
+
+  .checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .checklist li::before {
+    content: '✓';
+    width: 24px;
+    height: 24px;
+    background: rgba(46,156,255,0.12);
+    border: 1px solid rgba(46,156,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  /* ---- WHO WE SERVE ---- */
+  #clients {
+    background: var(--navy-mid);
+  }
+
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 60px;
+  }
+
+  .client-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    transition: all 0.25s;
+    cursor: default;
+  }
+
+  .client-card:hover {
+    border-color: rgba(46,156,255,0.25);
+    background: rgba(46,156,255,0.05);
+    transform: translateY(-4px);
+  }
+
+  .client-card .icon { font-size: 28px; margin-bottom: 12px; }
+
+  .client-card span {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  /* ---- PROCESS ---- */
+  #process {
+    background: var(--navy);
+  }
+
+  .process-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 800px;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    left: 26px;
+    top: 50px;
+    bottom: 50px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+  }
+
+  .process-step {
+    display: flex;
+    gap: 40px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .process-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, var(--blue), var(--accent));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .step-content h4 {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+    padding-top: 12px;
+  }
+
+  .step-content p {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* ---- PRICING ---- */
+  #pricing {
+    background: var(--navy-mid);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .pricing-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 36px;
+    position: relative;
+    transition: all 0.3s;
+  }
+
+  .pricing-card.featured {
+    border-color: var(--accent);
+    background: rgba(26,74,138,0.25);
+  }
+
+  .pricing-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+
+  .pricing-card:hover:not(.featured) {
+    border-color: rgba(46,156,255,0.2);
+    background: rgba(46,156,255,0.04);
+  }
+
+  .pricing-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .price-range {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--white);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .price-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+  }
+
+  .pricing-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 400;
+  }
+
+  .pricing-features li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* ---- CTA ---- */
+  #contact {
+    background: linear-gradient(135deg, var(--navy-mid) 0%, var(--blue) 100%);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  #contact::before {
+    content: 'CLEAR PATH';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22vw;
+    color: rgba(255,255,255,0.02);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 4px;
+  }
+
+  #contact .section-label { text-align: center; }
+  #contact h2 { text-align: center; }
+
+  .contact-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-methods {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 28px 36px;
+    min-width: 200px;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .contact-card:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-3px);
+  }
+
+  .contact-card .icon { font-size: 24px; margin-bottom: 10px; }
+
+  .contact-card .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .contact-card .value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .service-area {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1px;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #060e1a;
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--muted);
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.5px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--white); }
+
+  /* ---- TRUST BAR ---- */
+  .trust-bar {
+    background: rgba(46,156,255,0.06);
+    border-top: 1px solid rgba(46,156,255,0.15);
+    border-bottom: 1px solid rgba(46,156,255,0.15);
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+
+  .trust-item span:first-child {
+    color: var(--accent);
+    font-size: 16px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">CP</div>
+    <div>
+      <div class="nav-logo-text">Clear Path</div>
+      <span class="nav-logo-sub">Screening Services</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Professional · Mobile · NON-DOT Urine Screening</div>
+    <h1>We Come<span>To You.</span></h1>
+    <p class="hero-desc">
+      Professional mobile urine drug screening — on-site, on time, fully documented. 
+      We bring the testing directly to your location so your team stays on the clock and your operations keep running.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        📅 Schedule a Collection
+      </a>
+      <a href="#services" class="btn-secondary">
+        View Services →
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">NON</div>
+      <div class="stat-label">DOT Specialist</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Available</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">On-Site</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>🧪</span> NON-DOT Urine Screening</div>
+  <div class="trust-item"><span>✅</span> Chain of Custody Documentation</div>
+  <div class="trust-item"><span>🚗</span> We Come to Your Location</div>
+  <div class="trust-item"><span>⚡</span> Post-Accident & Reasonable Suspicion</div>
+  <div class="trust-item"><span>🔒</span> Fully Confidential</div>
+  <div class="trust-item"><span>📋</span> Employer-Ready Results</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2>Our Services</h2>
+  <p class="section-intro">Comprehensive drug and alcohol testing solutions tailored to your industry, delivered directly to your location.</p>
+  
+  <div class="services-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="service-card">
+      <div class="service-icon">🧪</div>
+      <h3>Pre-Employment Screening</h3>
+      <p>Screen new hires before they start. We come to your site or a location of your choice and handle the entire collection professionally and efficiently.</p>
+      <span class="service-tag">Most Common · Fast Turnaround</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔀</div>
+      <h3>Random Testing Programs</h3>
+      <p>Keep your workplace compliant year-round with scheduled random screenings. We coordinate directly with you so employees are tested without advance notice.</p>
+      <span class="service-tag">Ongoing Programs · Employer Policy</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🚨</div>
+      <h3>Post-Accident Testing</h3>
+      <p>When an incident happens, time is critical. We respond quickly to collect specimens and document everything properly so your records are protected.</p>
+      <span class="service-tag">Rapid Response · After-Hours Available</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👁</div>
+      <h3>Reasonable Suspicion</h3>
+      <p>When a supervisor observes signs of impairment, we provide discreet, professional on-site testing. Calm, confidential, and fully documented.</p>
+      <span class="service-tag">Discreet · Same-Day Available</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔄</div>
+      <h3>Return-to-Duty Testing</h3>
+      <p>For employees returning after a violation or leave, we provide documented collections that satisfy employer policy requirements and keep your records clean.</p>
+      <span class="service-tag">Documented · Policy Compliant</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👤</div>
+      <h3>Individual & Court-Ordered</h3>
+      <p>We serve individuals too — including court-ordered, probation, and personal testing needs. Professional, private, and handled with respect.</p>
+      <span class="service-tag">Private Clients · Court-Ordered</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-layout">
+    <div>
+      <div class="section-label">Why Clear Path</div>
+      <h2>Compliance You Can Count On</h2>
+      <p class="section-intro" style="margin-bottom:0">We don't just collect samples. We reduce your risk, protect your documentation, and become the trusted testing partner your business relies on.</p>
+      <ul class="why-list" style="margin-top: 40px">
+        <li class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-text">
+            <h4>Zero Downtime for Your Team</h4>
+            <p>We come to your job site. Your employees stay on the clock, and your operations keep running without interruption.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-text">
+            <h4>Professional-Grade Documentation</h4>
+            <p>Every collection includes proper chain-of-custody handling, correct labeling, and thorough documentation — so your employer records are clean and defensible.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-text">
+            <h4>Consistent, Reliable Process</h4>
+            <p>Every form, seal, and signature is handled the same way every time. You'll never get a sloppy collection, missed step, or undocumented result.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-text">
+            <h4>Trusted, Professional Presence</h4>
+            <p>We arrive in uniform with credentials visible and equipment organized. Our appearance and conduct reflect your company's standards.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="compliance-box">
+        <h3>Every Collection, Every Time</h3>
+        <ul class="checklist">
+          <li>Identity verified with valid government ID</li>
+          <li>Test reason confirmed before collection begins</li>
+          <li>Donor informed of the full process</li>
+          <li>Temperature checked within 4 minutes</li>
+          <li>Tamper-evident seals applied in donor's presence</li>
+          <li>Chain-of-custody form fully completed — no blanks</li>
+          <li>Donor and collector signatures secured</li>
+          <li>Specimens packaged per laboratory protocol</li>
+          <li>Tracking number recorded for your records</li>
+        </ul>
+      </div>
+      <div style="margin-top: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 28px; text-align: center;">
+        <div style="font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: var(--gold); letter-spacing: 2px; line-height: 1;">NON-DOT</div>
+        <div style="font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; font-weight: 500;">Policy-Based Testing Done Right</div>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 12px; font-weight: 300;">Employer-policy testing doesn't mean cutting corners. We apply the same professionalism and documentation standards that protect your company's records and your employees' rights.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHO WE SERVE -->
+<section id="clients">
+  <div class="section-label">Industries We Serve</div>
+  <h2>Who We Work With</h2>
+  <p class="section-intro">From regulated transportation fleets to private businesses, we serve any employer or individual that needs reliable, professional drug and alcohol testing.</p>
+  
+  <div class="clients-grid">
+    <div class="client-card"><div class="icon">🚛</div><span>Trucking & Transportation</span></div>
+    <div class="client-card"><div class="icon">🏗</div><span>Construction Firms</span></div>
+    <div class="client-card"><div class="icon">🏭</div><span>Manufacturing Plants</span></div>
+    <div class="client-card"><div class="icon">📦</div><span>Warehouses & Logistics</span></div>
+    <div class="client-card"><div class="icon">👷</div><span>Staffing Agencies</span></div>
+    <div class="client-card"><div class="icon">🏢</div><span>Corporate Offices</span></div>
+    <div class="client-card"><div class="icon">🏫</div><span>Schools & Athletics</span></div>
+    <div class="client-card"><div class="icon">⚖️</div><span>Court-Ordered Testing</span></div>
+  </div>
+
+  <div style="background: rgba(46,156,255,0.05); border: 1px solid rgba(46,156,255,0.12); border-radius: 12px; padding: 36px 40px; display: flex; gap: 40px; align-items: center; flex-wrap: wrap;">
+    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--accent); letter-spacing: 2px; line-height: 1; min-width: 120px;">NON-DOT</div>
+    <div style="flex: 1; min-width: 220px;">
+      <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">Employer Policy-Based Urine Screening</h4>
+      <p style="font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.6;">We specialize in NON-DOT urine collections for private companies, staffing agencies, and any employer who sets their own testing policy. Flexible, accurate, and held to the highest standards of professionalism and documentation — every single time.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How It Works</div>
+  <h2>Our Process</h2>
+  <p class="section-intro">Every appointment follows a consistent, professional flow — protecting compliance and giving employers complete confidence in the results.</p>
+  
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Schedule & Confirm</h4>
+        <p>Contact us to book. We'll confirm the reason for testing, number of donors, and your location. Nothing begins without full clarity on what you need.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>We Arrive — Prepared</h4>
+        <p>We show up early, in uniform, with all supplies organized and forms matched to your test type. No scrambling, no missing materials. Your time is respected.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Identity Verification & Explanation</h4>
+        <p>We verify each donor with a valid government-issued photo ID and explain the full collection process clearly before we begin. Calm, professional communication reduces friction.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Professional Collection</h4>
+        <p>Specimens are collected using proper techniques. Temperature is checked, tamper-evident seals applied in the donor's presence, and every step is documented precisely.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <h4>Documentation & Chain of Custody</h4>
+        <p>All chain-of-custody fields completed, all signatures secured, all labels verified. No blanks, no shortcuts. Your documentation is clean and ready when you need it.</p>
+      </div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <h4>Secure Lab Transport & Results</h4>
+        <p>Specimens are packaged per laboratory protocol, shipped with tracking, and followed to completion. Results are coordinated for you so there's nothing left to manage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Transparent Pricing</div>
+  <h2>Simple, Fair Rates</h2>
+  <p class="section-intro">No hidden fees. Pricing that reflects the value of professional, compliant service — and respects your budget.</p>
+  
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <h3>Per Collection</h3>
+      <div class="price-range">$15–$50</div>
+      <div class="price-note">per donor · base rate</div>
+      <ul class="pricing-features">
+        <li>NON-DOT urine collections</li>
+        <li>Chain-of-custody documentation</li>
+        <li>Specimen sealing & labeling</li>
+        <li>Lab coordination available</li>
+        <li>Same-day availability</li>
+      </ul>
+      <a href="#contact" class="btn-secondary" style="display: block; text-align: center; font-size: 14px; padding: 14px 20px;">Get a Quote</a>
+    </div>
+    <div class="pricing-card featured">
+      <h3>Corporate Programs</h3>
+      <div class="price-range">Custom</div>
+      <div class="price-note">recurring contracts · bulk rates</div>
+      <ul class="pricing-features">
+        <li>Random, pre-employment & post-accident</li>
+        <li>Dedicated scheduling & priority response</li>
+        <li>Reduced per-donor rate on volume</li>
+        <li>Net 15/30 invoicing available</li>
+        <li>Ongoing program management</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display: block; text-align: center; font-size: 14px; padding: 14px 20px;">Let's Talk</a>
+    </div>
+    <div class="pricing-card">
+      <h3>After-Hours & Emergency</h3>
+      <div class="price-range">$75–$300</div>
+      <div class="price-note">per visit · urgent response</div>
+      <ul class="pricing-features">
+        <li>Post-accident response</li>
+        <li>Reasonable suspicion collections</li>
+        <li>Weekend & holiday availability</li>
+        <li>Rapid mobilization</li>
+        <li>Full documentation included</li>
+      </ul>
+      <a href="#contact" class="btn-secondary" style="display: block; text-align: center; font-size: 14px; padding: 14px 20px;">Contact Now</a>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 32px 40px; display: flex; gap: 48px; align-items: center; flex-wrap: wrap;">
+    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--muted);">Travel fees:</div>
+    <div style="display: flex; gap: 48px; flex-wrap: wrap;">
+      <div><div style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--white); letter-spacing: 1px;">$45–$150</div><div style="font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase;">Per Trip</div></div>
+      <div><div style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--white); letter-spacing: 1px;">Bundled</div><div style="font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase;">Multi-Donor Jobs</div></div>
+    </div>
+    <div style="flex: 1; min-width: 200px; font-size: 13px; color: var(--muted); font-weight: 300; line-height: 1.6;">All pricing is transparent and quoted before any service begins. No surprises, no hidden lab fees. We price to reflect real value — not the cheapest option, but the most reliable one.</div>
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section id="contact">
+  <div class="section-label">Get Started Today</div>
+  <h2>Ready to Schedule?</h2>
+  <p class="contact-sub">Contact us to book a collection, get a custom quote, or set up a recurring testing program for your business.</p>
+
+  <div class="contact-methods">
+    <a href="tel:+1" class="contact-card">
+      <div class="icon">📞</div>
+      <div class="label">Call or Text</div>
+      <div class="value">Contact Us</div>
+    </a>
+    <a href="mailto:info@clearpathscreening.com" class="contact-card">
+      <div class="icon">✉️</div>
+      <div class="label">Email</div>
+      <div class="value">info@clearpathscreening.com</div>
+    </a>
+    <div class="contact-card">
+      <div class="icon">📍</div>
+      <div class="label">Service Area</div>
+      <div class="value">Mobile · On-Site</div>
+    </div>
+    <div class="contact-card">
+      <div class="icon">🕐</div>
+      <div class="label">Availability</div>
+      <div class="value">24/7 Emergency</div>
+    </div>
+  </div>
+
+  <p class="service-area">Professional. Compliant. On-Site. — Clear Path Screening Services</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Clear Path Screening Services</div>
+  <div class="footer-copy">© 2025 Clear Path Screening Services. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .client-card, .pricing-card, .process-step, .why-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+
+  // Nav active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--white)' : '';
+    });
+  });
+</script>
+</body>
+</html>
